@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.coverage
+coverage.xml
+htmlcov/
+.scannerwork/
+.env
+*.egg-info/
+# Paquete de evidencias: se adjunta a la Release, no se confirma
+evidencias-lab*.tar.gz*
