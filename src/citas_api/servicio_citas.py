@@ -5,7 +5,9 @@ clínica piloto. Funciona y está en producción, pero nadie se atreve a tocarlo
 """
 
 import os
+import smtplib
 from datetime import datetime, time, timedelta
+from email.message import EmailMessage
 
 from fastapi import HTTPException
 from sqlalchemy import create_engine, text
@@ -31,6 +33,8 @@ class ServicioCitas:
             "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud",
         )
         self.engine = create_engine(url)
+        self.smtp_host = os.environ.get("SMTP_HOST", "localhost")
+        self.smtp_port = int(os.environ.get("SMTP_PORT", "11025"))
         self.crear_tablas()
 
     def crear_tablas(self):
@@ -106,6 +110,20 @@ class ServicioCitas:
                 {"p": elegido.id, "pa": datos["paciente"], "t": tel, "e": esp,
                  "i": inicio, "f": fin},
             ).scalar()
+
+        # Aviso por SMS: la pasarela convierte cada correo en un SMS al número del destinatario
+        msg = EmailMessage()
+        msg["From"] = "avisos@reservasalud.test"
+        msg["To"] = tel.lstrip("+") + "@sms.reservasalud.test"
+        msg["Subject"] = "Cita confirmada"
+        msg.set_content(
+            "ReservaSalud: cita de " + esp + " el " + inicio.strftime("%d/%m/%Y")
+            + " a las " + inicio.strftime("%H:%M") + " con " + elegido.nombre
+            + ". Ref. " + str(nuevo_id)
+        )
+        s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
+        s.send_message(msg)
+        s.quit()
 
         return {
             "id": nuevo_id,
