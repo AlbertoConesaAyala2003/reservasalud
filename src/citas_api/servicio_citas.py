@@ -81,7 +81,10 @@ class ServicioCitas:
             raise HTTPException(status_code=422, detail="Las citas empiezan cada 15 minutos")
         if inicio.time() < time(8, 0) or inicio.time() > time(19, 0):
             raise HTTPException(status_code=422, detail="Fuera del horario de consulta")
-        fin = inicio + timedelta(minutes=30)
+        if esp == "cardiologia":
+            fin = inicio + timedelta(minutes=45)
+        else:
+            fin = inicio + timedelta(minutes=30)
 
         with self.engine.begin() as conn:
             profs = conn.execute(
