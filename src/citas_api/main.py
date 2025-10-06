@@ -1,6 +1,6 @@
 """API HTTP de citas de ReservaSalud (versión 0.9, heredada)."""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from pydantic import BaseModel
 
 from citas_api.servicio_citas import DURACIONES, ServicioCitas
@@ -30,4 +30,9 @@ def especialidades():
 def reservar(solicitud: SolicitudCita):
     return servicio.reservar(solicitud.model_dump())
 
+
+@app.delete("/citas/{cita_id}", status_code=204)
+def cancelar(cita_id: int):
+    servicio.cancelar(cita_id)
+    return Response(status_code=204)
 

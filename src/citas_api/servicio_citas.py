@@ -135,3 +135,19 @@ class ServicioCitas:
             "inicio": inicio.isoformat(),
             "fin": fin.isoformat(),
         }
+
+    def cancelar(self, cita_id):
+        with self.engine.begin() as conn:
+            fila = conn.execute(
+                text("SELECT id, telefono, especialidad, inicio, estado FROM citas WHERE id = :id"),
+                {"id": cita_id},
+            ).first()
+            if fila is None:
+                raise HTTPException(status_code=404, detail="La cita no existe")
+            if fila.estado != "activa":
+                raise HTTPException(status_code=409, detail="La cita ya estaba cancelada")
+            if fila.inicio < datetime.now():
+                raise HTTPException(status_code=409, detail="La cita ya ha pasado")
+            conn.execute(
+                text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id}
+            )
