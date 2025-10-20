@@ -148,6 +148,23 @@ class ServicioCitas:
                 raise HTTPException(status_code=409, detail="La cita ya estaba cancelada")
             if fila.inicio < datetime.now():
                 raise HTTPException(status_code=409, detail="La cita ya ha pasado")
+            if fila.inicio - datetime.now() < timedelta(hours=24):
+                raise HTTPException(
+                    status_code=409, detail="Solo se puede cancelar con 24 horas de antelación"
+                )
             conn.execute(
                 text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id}
             )
+
+        msg = EmailMessage()
+        msg["From"] = "avisos@reservasalud.test"
+        msg["To"] = fila.telefono.lstrip("+") + "@sms.reservasalud.test"
+        msg["Subject"] = "Cita cancelada"
+        msg.set_content(
+            "ReservaSalud: se ha cancelado su cita de " + fila.especialidad + " del "
+            + fila.inicio.strftime("%d/%m/%Y") + " a las " + fila.inicio.strftime("%H:%M")
+            + ". Ref. " + str(cita_id)
+        )
+        s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
+        s.send_message(msg)
+        s.quit()
