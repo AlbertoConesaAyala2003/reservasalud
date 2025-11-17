@@ -36,3 +36,7 @@ def cancelar(cita_id: int):
     servicio.cancelar(cita_id)
     return Response(status_code=204)
 
+
+@app.get("/pacientes/{telefono}/citas")
+def historial(telefono: str):
+    return servicio.historial(telefono)

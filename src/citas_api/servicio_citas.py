@@ -168,3 +168,30 @@ class ServicioCitas:
         s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
         s.send_message(msg)
         s.quit()
+
+    def historial(self, telefono):
+        tel = telefono
+        with self.engine.connect() as conn:
+            filas = conn.execute(
+                text(
+                    "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
+                    f" WHERE telefono = '{tel}' ORDER BY inicio"
+                )
+            ).all()
+            resultado = []
+            for f in filas:
+                nombre = conn.execute(
+                    text("SELECT nombre FROM profesionales WHERE id = :id"),
+                    {"id": f.profesional_id},
+                ).scalar()
+                resultado.append(
+                    {
+                        "id": f.id,
+                        "profesional": nombre,
+                        "especialidad": f.especialidad,
+                        "inicio": f.inicio.isoformat(),
+                        "fin": f.fin.isoformat(),
+                        "estado": f.estado,
+                    }
+                )
+        return resultado
