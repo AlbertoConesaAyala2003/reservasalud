@@ -70,7 +70,9 @@ class ServicioCitas:
             raise HTTPException(status_code=422, detail="Especialidad desconocida")
         if not datos.get("paciente") or not datos.get("telefono"):
             raise HTTPException(status_code=422, detail="Faltan datos del paciente")
-        tel = datos["telefono"]
+        tel = datos["telefono"].replace(" ", "")
+        if not tel.lstrip("+").isdigit() or len(tel.lstrip("+")) < 9:
+            raise HTTPException(status_code=422, detail="Teléfono no válido")
         try:
             inicio = datetime.fromisoformat(datos.get("inicio", ""))
         except ValueError:
