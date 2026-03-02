@@ -174,7 +174,7 @@ class ServicioCitas:
         s.quit()
 
     def historial(self, telefono):
-        tel = telefono
+        tel = telefono.replace(" ", "")
         with self.engine.connect() as conn:
             filas = conn.execute(
                 text(
