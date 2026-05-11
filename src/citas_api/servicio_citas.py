@@ -83,7 +83,7 @@ class ServicioCitas:
             raise HTTPException(status_code=422, detail="La consulta no abre en fin de semana")
         if inicio.minute % 15 != 0 or inicio.second != 0:
             raise HTTPException(status_code=422, detail="Las citas empiezan cada 15 minutos")
-        if inicio.time() < time(8, 0) or inicio.time() > time(19, 0):
+        if inicio.time() < time(8, 0) or inicio.time() > time(19, 30):
             raise HTTPException(status_code=422, detail="Fuera del horario de consulta")
         if esp == "cardiologia":
             fin = inicio + timedelta(minutes=45)
