@@ -1,0 +1,10 @@
+== EVIDENCIA E13b · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=ci/gates-g0-g2 · commit=48046c7 · hora=2026-12-01T17:20:16Z
+== QUÉ DEMUESTRA: Los cuatro jobs de G1 y G2 pasan tras retirar la dependencia
+== ORDEN: gh pr checks 33
+
+G1 · Build, estilo, arquitectura y pruebas	pass	44s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46701482791/job/142835924959	
+G1 · SAST (Semgrep)	pass	22s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46701482791/job/142835924316	
+G1 · SCA (Trivy)	pass	18s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46701482791/job/142835925125	
+G2 · SonarQube Cloud (Sonar way)	pass	1m19s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46701482791/job/142836492639	
+
+== CÓDIGO DE SALIDA: 0

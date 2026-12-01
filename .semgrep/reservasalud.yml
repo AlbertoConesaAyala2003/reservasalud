@@ -1,0 +1,12 @@
+rules:
+  - id: sql-construida-con-cadenas
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Use una consulta literal y pase los valores como parámetros con nombre.
+    metadata:
+      cwe: "CWE-89"
+      plan_acs: "§8 Seguridad"
+    patterns:
+      - pattern: sqlalchemy.text($CONSULTA, ...)
+      - pattern-not: sqlalchemy.text("...", ...)
