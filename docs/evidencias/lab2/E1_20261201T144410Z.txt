@@ -1,0 +1,11 @@
+== EVIDENCIA E1 · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=docs/ia-y-evidencias · commit=b535c9d · hora=2026-12-01T14:44:10Z
+== QUÉ DEMUESTRA: Versiones del equipo
+== ORDEN: bash -ec python3 --version; git --version; docker --version; docker compose version; make --version | head -1; docker ps -a --filter name=oralab-26ai --format "{{.Names}}"
+
+Python 3.12.3
+git version 2.43.0
+Docker version 27.2.0, build 3ab4256
+Docker Compose version v2.29.2-desktop.2
+GNU Make 4.3
+
+== CÓDIGO DE SALIDA: 0

@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=docs/ia-y-evidencias · commit=b535c9d · hora=2026-12-01T14:44:14Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[{"id":28484748,"name":"main protegida","target":"branch","source_type":"Repository","source":"AlbertoConesaAyala2003/reservasalud","enforcement":"active","node_id":"RRS_lACqUmVwb3NpdG9yec5YLj8ezgGypIw","_links":{"self":{"href":"https://api.github.com/repos/AlbertoConesaAyala2003/reservasalud/rulesets/28484748"},"html":{"href":"https://github.com/AlbertoConesaAyala2003/reservasalud/rules/28484748"}},"created_at":"2026-12-01T15:41:11.394+01:00","updated_at":"2026-12-01T15:41:11.431+01:00"}]
+== CÓDIGO DE SALIDA: 0
