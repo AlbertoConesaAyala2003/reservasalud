@@ -113,6 +113,26 @@ E5 conserva los recuentos de Git y los resultados de Ruff. El código de salida 
 
 ## Sesión 2 (Partes D a F)
 
+### Parte E · Caracterización del comportamiento de 0.9
+
+E6 registra 26 pruebas superadas en 5,41 s. Se emplearon PostgreSQL y Mailpit exclusivos para pruebas, con puertos locales 25432, 21025 y 28025. La fixture reinicia datos antes de cada caso.
+
+| Clase de inicio | Ejemplo | HTTP esperado y observado |
+|---|---|---|
+| Antes de apertura | 07:45 | 422 |
+| Laborable y múltiplo de 15 | 08:15 | 201 |
+| Después del último inicio | 19:45 | 422 |
+| Minuto fuera de la cuadrícula | 10:07 | 422 |
+| Fin de semana | Sábado y domingo a las 10:00 | 422 |
+
+| Frontera | Justo debajo | En el límite | Justo encima |
+|---|---|---|---|
+| Apertura | 07:45 → 422 | 08:00 → 201 | 08:15 → 201 |
+| Último inicio | 19:15 → 201 | 19:30 → 201 | 19:45 → 422 |
+
+Una reserva de cardiología a las 19:30 termina a las 20:15. También se observó que dos citas solapadas con inicios distintos pueden tener la misma profesional. Se registró el comportamiento en un [Issue de seguimiento](https://github.com/AlbertoConesaAyala2003/reservasalud/issues/20). La cancelación con antelación libera el hueco y envía el aviso una vez. La frontera exacta de 24 horas necesita un reloj controlado para ser reproducible a cualquier hora y día de la semana; se comprobará al introducir el puerto de reloj en G.
+
+
 ## Sesión 3 (Partes G y H)
 
 ## Sesión 4 (Partes I y J)
