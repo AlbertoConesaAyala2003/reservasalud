@@ -26,3 +26,4 @@
 | E14c | G3 exige revisión del propietario en el PR #35 | [E14c_20261201T172747Z.txt](E14c_20261201T172747Z.txt) | `9825d3c` | [PR #35](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/35) |
 | E14a | G1 bloquea el PR #34 mediante la regla local de Semgrep | [E14a_20261201T172950Z.txt](E14a_20261201T172950Z.txt) | `9825d3c` | [CI #34](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46703522672) |
 | E14d | G2 bloquea el PR #36 por cobertura de código nuevo | [E14d_20261201T173010Z.txt](E14d_20261201T173010Z.txt) | `9825d3c` | [CI #36](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46703052719) |
+| E15 | Release v1.0.0 publicada con notas, paquete E014 y SHA-256 verificado tras descargar | [E15_20261201T175526Z.txt](E15_20261201T175526Z.txt) | `6d0075e` | [Release v1.0.0](https://github.com/AlbertoConesaAyala2003/reservasalud/releases/tag/v1.0.0) |
