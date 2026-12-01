@@ -12,3 +12,4 @@
 | E7a | Contrato de parametrización con teléfono sintético antes del ajuste | [E7a_20261201T163648Z.txt](E7a_20261201T163648Z.txt) | `75863c8` | [PR #23](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/23) |
 | E7b | Contrato de parametrización tras la corrección | [E7b_20261201T163649Z.txt](E7b_20261201T163649Z.txt) | `3e1876c` | [PR #23](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/23) |
 | E6 | Caracterización completa tras corregir el historial | [E6_20261201T163650Z.txt](E6_20261201T163650Z.txt) | `3e1876c` | [PR #23](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/23) |
+| E8 | Segunda revisión con IA, auditada en docs/revision-estructural.md | [E8_revision-ia.md](E8_revision-ia.md) | `ebe5b5f` | Chat de Codex |
