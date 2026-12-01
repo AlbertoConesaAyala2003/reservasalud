@@ -1,0 +1,14 @@
+== EVIDENCIA E9 · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=refactor/puertos-adaptadores · commit=f424719 · hora=2026-12-01T16:51:14Z
+== QUÉ DEMUESTRA: Caracterización sin el servicio heredado y commits de migración
+== ORDEN: bash -c git log --oneline main..HEAD; test ! -e src/citas_api/servicio_citas.py && echo "Comprobado: servicio_citas.py ausente" && pytest -m caracterizacion -q
+
+f424719 refactor: retirar el servicio heredado tras verificar la migración
+60bbfeb refactor: conectar la API con los casos de uso y adaptar la prueba de SQL
+2e4a624 refactor: separar los adaptadores de PostgreSQL, SMTP y reloj
+063cb15 refactor: introducir los casos de uso con dependencias inyectadas
+de9be31 refactor: extraer los modelos, reglas y puertos del dominio
+Comprobado: servicio_citas.py ausente
+............................                                             [100%]
+28 passed in 5.36s
+
+== CÓDIGO DE SALIDA: 0

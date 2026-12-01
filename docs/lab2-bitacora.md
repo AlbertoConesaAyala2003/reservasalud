@@ -144,3 +144,7 @@ El PR #21 se fusionó en main (3d58fca) tras la aprobación de matteoconcio. E7a
 ### Cierre de E.5 y revisión estructural F.1–F.3
 
 El PR #23 se integró en main (ebe5b5f) y cerró el Issue #22. El aviso quedó cerrado en privado el 1 de diciembre de 2026 a las 16:42 UTC. La revisión estructural y E8 documentan cuatro observaciones iniciales y ocho comentarios de la segunda lectura con sus comprobaciones. F.4 queda pendiente de la revisión del plan y la caracterización del repositorio asignado.
+
+### G.2–G.6 · Migración del servicio
+
+El PR #25 entró en main (deb426a) y cerró #24. Los puertos sustituyen las dependencias de PostgreSQL, SMTP y del reloj del sistema. El reloj inyectado permite evaluar el límite de cancelación con un instante fijo. Se conservaron los puertos locales de conexión, la asignación por orden y el comportamiento del Issue #20. La prueba de enlace del parámetro SQL pasó al nuevo adaptador. Las 28 pruebas de caracterización pasaron en cada paso y tras retirar el servicio heredado (E9).
