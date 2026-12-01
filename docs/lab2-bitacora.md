@@ -154,3 +154,9 @@ El PR #25 entró en main (deb426a) y cerró #24. Los puertos sustituyen las depe
 El repositorio en memoria guarda las citas, el notificador espía registra los avisos y el reloj fijo permite cancelar con 24 h 01 min y con 24 h exactas. Con 23 h 59 min la operación falla, la cita continúa activa y no sale aviso de cancelación. Las nueve pruebas unitarias pasaron con cero contenedores en ejecución (E10b). Se cumple RC-3 del plan. Después se restauraron los cinco contenedores del laboratorio.
 
 E10a recoge cinco ejecuciones por suite. Según el tiempo por caso de JUnit, la caracterización (28 casos) promedió 89,3 ms por caso y las unitarias (9 casos), 1,6 ms. Para 400 casos de caracterización: 400 × 89,3 ms = 35,72 s. Con 360 unitarias y 40 de caracterización: 360 × 1,6 + 40 × 89,3 = 4148 ms (4,148 s), unas 8,61 veces más rápida. Son estimaciones a partir de medias redondeadas, excluyen el arranque de pytest. En los extremos la fórmula da 35,72 s con 0 % unitarias y 0,64 s con 100 %.
+
+### H · Contratos de arquitectura
+
+Se integraron el PR #27 (34b49bd) y el PR #29 (5fdd89a). Antes de fusionar el segundo se comprobó que la aprobación correspondía al commit 6431d73 y que su diff era idéntico tras cambiar la base a main.
+
+La prueba E11a añadió temporalmente dos imports a dominio.modelos. Los casos de uso importan ese módulo y por tanto adquieren sus dependencias de forma transitiva. Import-linter mostró ambas cadenas y terminó con código 1 (un contrato cumplido y dos rotos). Tras retirar los imports, E11b terminó con código 0 (tres contratos cumplidos). La ADR-0002 documenta la decisión y sus límites.
