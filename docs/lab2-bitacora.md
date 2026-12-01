@@ -187,3 +187,7 @@ El PR #37 se integró en main (9561c30) tras la aprobación de matteoconcio sobr
 El verificador suministrado dio 29 OK y 3 FALTA. Dos corresponden al archivo de IA y a su primera línea: el PDF, §4.5 y A.7, declara ese archivo voluntario. La tercera es E15, que la guía genera después de publicar la release y subir el paquete. E8 está disponible en el índice. La revisión cruzada de F.4 sigue pendiente.
 
 El PR #41 retiró la conexión predeterminada. Se fusionó en f26158b con aprobación sobre 80cabe9. El análisis global de ese commit pasó Sonar way con 0 vulnerabilidades, 0 hotspots y 99,3 % de cobertura. El plan recoge las métricas de este análisis y las 37 pruebas volvieron a pasar tras sincronizar la rama. [CI de main](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46706977864).
+
+### J.2 · Publicación y comprobación de E15
+
+El PR #39 se fusionó después de la aprobación de matteoconcio sobre 977278f y de pasar los cuatro controles. La etiqueta v1.0.0 apunta al commit de fusión 6d0075e. El paquete contiene los 25 archivos del directorio de evidencias de ese commit. Se descargaron de GitHub el paquete y su archivo SHA-256 y la comprobación devolvió OK. La evidencia E15 se registró después de publicar los adjuntos. [Release v1.0.0](https://github.com/AlbertoConesaAyala2003/reservasalud/releases/tag/v1.0.0).
