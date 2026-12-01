@@ -179,3 +179,9 @@ El PR #33 se integró en main (9825d3c) tras verificar la aprobación de matteoc
 - G3: los cuatro jobs del PR #35 pasaron. GitHub rechazó el intento ordinario de fusión con código 1. El estado era BLOCKED y la decisión REVIEW_REQUIRED (E14b y E14c).
 
 Los PR de prueba #34, #35 y #36 se cerraron sin fusionar y sus ramas se retiraron. El cambio permanente de esta rama contiene la bitácora, el índice y las salidas de las pruebas.
+
+### J.1 · Candidato v1.0.0
+
+El PR #37 se integró en main (9561c30) tras la aprobación de matteoconcio sobre 4b4dab5 y cuatro controles aprobados. Se actualizó la versión del paquete y se midió el cierre del plan. Las 37 pruebas pasaron y Ruff situó el máximo de complejidad en 8. Sonar registró una incidencia de seguridad en el análisis global, aunque el PR documental había superado su control sobre código nuevo.
+
+El verificador suministrado dio 29 OK y 3 FALTA. Dos corresponden al archivo de IA y a su primera línea: el PDF, §4.5 y A.7, declara ese archivo voluntario. La tercera es E15, que la guía genera después de publicar la release y subir el paquete. E8 está disponible en el índice. La revisión cruzada de F.4 sigue pendiente.

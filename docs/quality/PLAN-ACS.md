@@ -56,10 +56,10 @@ Base amplia de pruebas unitarias con dobles para repositorio, avisos y reloj. Un
 
 | Gate y estado | Criterio y umbral | Acción ante fallo | Responsable | Evidencia |
 |---|---|---|---|---|
-| G0 · en implantación, Lab 2 | Ruff, Gitleaks e import-linter terminan sin errores | Bloquear commit y corregir | Autor | Salida pre-commit, E12 |
-| G1 · en implantación, Lab 2 | Build y pruebas pasan, arquitectura válida, cero hallazgos bloqueantes de Semgrep y Trivy según política del proyecto | Bloquear fusión | Autor y CI | Jobs y artefactos, E13/E14 |
-| G2 · en implantación, Lab 2 | Sonar way pasa sobre código nuevo | Bloquear fusión | Autor | Veredicto SonarQube, E13 |
-| G3 · en implantación, Lab 2 | Al menos una aprobación vigente de CODEOWNER y cero conversaciones pendientes | Bloquear fusión | Revisor | Revisión y ruleset, E14 |
+| G0 · implantado, Lab 2 | Ruff, Gitleaks e import-linter terminan sin errores | Bloquear commit y corregir | Autor | [E12a y E12b · bloqueo local](../evidencias/lab2/INDICE.md) |
+| G1 · implantado, Lab 2 | Build y pruebas pasan, arquitectura válida, cero hallazgos bloqueantes de Semgrep y Trivy según política del proyecto | Bloquear fusión | Autor y CI | [E13a, E13b y E14a · Trivy, pruebas y Semgrep](../evidencias/lab2/INDICE.md) |
+| G2 · implantado, Lab 2 | Sonar way pasa sobre código nuevo | Bloquear fusión | Autor | [E13b y E14d · Sonar way y cobertura nueva](../evidencias/lab2/INDICE.md) |
+| G3 · implantado, Lab 2 | Al menos una aprobación vigente de CODEOWNER y cero conversaciones pendientes | Bloquear fusión | Revisor | [E14b y E14c · fusión rechazada](../evidencias/lab2/INDICE.md) |
 | G4 · planificado, Lab 4 | Candidato de despliegue trazable al commit y con artefactos verificables: 100 % | Detener publicación | Autor | Manifiesto y registro de despliegue |
 | G5 · planificado, Lab 3 | Suite de aceptación del candidato: cero fallos | Bloquear promoción | Revisor | Informe de pruebas |
 | G6 · planificado, Lab 5 | SLI de RC-5 dentro del presupuesto de error | Revisar riesgo y pausar despliegues si se agota | Responsable técnico | Panel SLO de 30 días |
@@ -68,7 +68,7 @@ G4–G6 son propuestas que se concretarán con sus laboratorios. La evidencia de
 
 ## 8. Seguridad y cadena de suministro  ·  Lab 2 y Lab 4
 
-Triaje privado desde el descubrimiento. Plazos máximos de corrección: crítica 48 horas, alta 7 días. El autor asigna responsable y fecha, prepara el parche y demuestra el resultado mediante una regresión. El revisor comprueba el cierre. Dependabot supervisa dependencias; al terminar Lab 2 se esperan Gitleaks en G0, Semgrep y Trivy en G1 y análisis de código nuevo en G2. Los informes públicos omiten detalles explotables de fallos abiertos.
+Triaje privado desde el descubrimiento. Plazos máximos de corrección: crítica 48 horas, alta 7 días. El autor asigna responsable y fecha, prepara el parche y demuestra el resultado mediante una regresión. El revisor comprueba el cierre. Dependabot supervisa dependencias; Gitleaks se ejecuta en G0, Semgrep y Trivy en G1 y SonarQube analiza el código nuevo en G2. Los informes públicos omiten detalles explotables de fallos abiertos.
 
 ## 9. Despliegue y gestión de cambios  ·  Lab 4
 
@@ -80,16 +80,19 @@ Triaje privado desde el descubrimiento. Plazos máximos de corrección: crítica
 
 | Indicador | Línea base 0.9 | v1.0.0 |
 |---|---:|---|
-| Líneas analizadas | 622 | |
-| Mantenibilidad / incidencias | A / 18 | |
-| Deuda / ratio | 36 min / 0,2 % | |
-| Vulnerabilidades / security hotspots de Sonar | 9 / 0 | |
-| Duplicación | 0,0 % | |
-| V(G) de reservar / cancelar | 13 / 5 | |
-| Hotspot del servicio / entrada HTTP | 240 / 15 | |
-| Cambios del autor principal en el servicio | 8 de 10 | |
+| Líneas analizadas | 622 | 387 |
+| Mantenibilidad / incidencias | A / 18 | A / 0 |
+| Deuda / ratio | 36 min / 0,2 % | 0 min / 0,0 % |
+| Vulnerabilidades / security hotspots de Sonar | 9 / 0 | 1 / 0 |
+| Duplicación | 0,0 % | 0,0 % |
+| V(G) de reservar / cancelar | 13 / 5 | 3 / 2 en los casos de uso |
+| V(G) máxima en src | 13 | 8 en validar_solicitud |
+| Pruebas ejecutadas | Sin medición en E4 | 37 (28 de caracterización y 9 unitarias) |
+| Cobertura global en Sonar | Sin medición en E4 | 99,3 % |
+| Hotspot del servicio / entrada HTTP | 240 / 15 | Servicio retirado. Casos de uso: 1 × 9 = 9. Rutas y composición: 1 × 14 = 14. |
+| Cambios del autor principal en el servicio | 8 de 10 | Casos de uso: 1 de 1 en la nueva ruta. |
 
-Fuentes: [E4 y E5](../evidencias/lab2/INDICE.md). Actualizar con el mismo alcance y herramientas en la Parte J.
+Medición de cierre sobre el código de main en `9561c30`, analizado el 1 de diciembre de 2026 a las 17:36 UTC. Ruff C901 sobre src con umbral 0 incluye las funciones de complejidad 1. Para los hotspots se multiplican los commits que tocaron la ruta por la suma de complejidades de sus funciones. El cambio de rutas reinicia el recuento por archivo. El análisis actual limita producción a src y separa tests. La línea base E4 se tomó con análisis automático. [E4 y E5](../evidencias/lab2/INDICE.md) · [Medidas de main en Sonar](https://sonarcloud.io/component_measures?id=AlbertoConesaAyala2003_reservasalud).
 
 ## 13. Riesgos  ·  Lab 2
 
