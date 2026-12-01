@@ -148,3 +148,9 @@ El PR #23 se integró en main (ebe5b5f) y cerró el Issue #22. El aviso quedó c
 ### G.2–G.6 · Migración del servicio
 
 El PR #25 entró en main (deb426a) y cerró #24. Los puertos sustituyen las dependencias de PostgreSQL, SMTP y del reloj del sistema. El reloj inyectado permite evaluar el límite de cancelación con un instante fijo. Se conservaron los puertos locales de conexión, la asignación por orden y el comportamiento del Issue #20. La prueba de enlace del parámetro SQL pasó al nuevo adaptador. Las 28 pruebas de caracterización pasaron en cada paso y tras retirar el servicio heredado (E9).
+
+### G.7–G.8 · Pruebas con dobles y medición
+
+El repositorio en memoria guarda las citas, el notificador espía registra los avisos y el reloj fijo permite cancelar con 24 h 01 min y con 24 h exactas. Con 23 h 59 min la operación falla, la cita continúa activa y no sale aviso de cancelación. Las nueve pruebas unitarias pasaron con cero contenedores en ejecución (E10b). Se cumple RC-3 del plan. Después se restauraron los cinco contenedores del laboratorio.
+
+E10a recoge cinco ejecuciones por suite. Según el tiempo por caso de JUnit, la caracterización (28 casos) promedió 89,3 ms por caso y las unitarias (9 casos), 1,6 ms. Para 400 casos de caracterización: 400 × 89,3 ms = 35,72 s. Con 360 unitarias y 40 de caracterización: 360 × 1,6 + 40 × 89,3 = 4148 ms (4,148 s), unas 8,61 veces más rápida. Son estimaciones a partir de medias redondeadas, excluyen el arranque de pytest. En los extremos la fórmula da 35,72 s con 0 % unitarias y 0,64 s con 100 %.
