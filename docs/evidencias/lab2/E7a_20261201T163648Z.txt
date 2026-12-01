@@ -1,0 +1,38 @@
+== EVIDENCIA E7a · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=fix/inyeccion-historial · commit=75863c8 · hora=2026-12-01T16:36:48Z
+== QUÉ DEMUESTRA: Contrato de parametrización con teléfono sintético antes del ajuste
+== ORDEN: pytest -m caracterizacion -k inyeccion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/alberto/reservasalud-E014/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/alberto/reservasalud-E014/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0, platformdirs-4.14.9
+collecting ... collected 28 items / 27 deselected / 1 selected
+
+tests/caracterizacion/test_seguridad.py::test_prevencion_inyeccion_vincula_el_telefono FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_prevencion_inyeccion_vincula_el_telefono _________________
+
+    def test_prevencion_inyeccion_vincula_el_telefono():
+        motor = MagicMock()
+        with patch("citas_api.servicio_citas.create_engine", return_value=motor):
+            servicio = ServicioCitas()
+        conexion = motor.connect.return_value.__enter__.return_value
+        conexion.execute.return_value.all.return_value = []
+        servicio.historial("+34 600111222")
+        llamada = conexion.execute.call_args
+>       assert len(llamada.args) == 2, "El teléfono debe viajar como parámetro independiente"
+E       AssertionError: El teléfono debe viajar como parámetro independiente
+E       assert 1 == 2
+E        +  where 1 = len((<sqlalchemy.sql.elements.TextClause object at 0x7778e1d58290>,))
+E        +    where (<sqlalchemy.sql.elements.TextClause object at 0x7778e1d58290>,) = call(<sqlalchemy.sql.elements.TextClause object at 0x7778e1d58290>).args
+
+tests/caracterizacion/test_seguridad.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tests/caracterizacion/test_seguridad.py::test_prevencion_inyeccion_vincula_el_telefono
+======================= 1 failed, 27 deselected in 0.52s =======================
+
+== CÓDIGO DE SALIDA: 1

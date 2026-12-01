@@ -9,3 +9,6 @@
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261201T150422Z.txt](E4_20261201T150422Z.txt) | `b52685c` | [PR #10](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/10) |
 | E5 | Frecuencia de cambio, autoría y complejidad con Ruff | [E5_20261201T150947Z.txt](E5_20261201T150947Z.txt) | `55ad5f3` | [PR #16](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/16) |
 | E6 | Caracterización en PostgreSQL y Mailpit aislados | [E6_20261201T155321Z.txt](E6_20261201T155321Z.txt) | `1be0bbc` | [PR #21](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/21) |
+| E7a | Contrato de parametrización con teléfono sintético antes del ajuste | [E7a_20261201T163648Z.txt](E7a_20261201T163648Z.txt) | `75863c8` | [PR #23](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/23) |
+| E7b | Contrato de parametrización tras la corrección | [E7b_20261201T163649Z.txt](E7b_20261201T163649Z.txt) | `3e1876c` | [PR #23](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/23) |
+| E6 | Caracterización completa tras corregir el historial | [E6_20261201T163650Z.txt](E6_20261201T163650Z.txt) | `3e1876c` | [PR #23](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/23) |

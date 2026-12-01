@@ -1,0 +1,45 @@
+== EVIDENCIA E6 · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=fix/inyeccion-historial · commit=3e1876c · hora=2026-12-01T16:36:50Z
+== QUÉ DEMUESTRA: Caracterización completa tras corregir el historial
+== ORDEN: pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/alberto/reservasalud-E014/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/alberto/reservasalud-E014/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0, platformdirs-4.14.9
+collecting ... collected 28 items
+
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_avisa_y_libera_el_hueco PASSED [  3%]
+tests/caracterizacion/test_cancelar_historial.py::test_cita_inexistente PASSED [  7%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_ordenado_con_estado PASSED [ 10%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_vacio PASSED [ 14%]
+tests/caracterizacion/test_cancelar_historial.py::test_catalogo PASSED   [ 17%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 21%]
+tests/caracterizacion/test_horario.py::test_horario[07:45] PASSED        [ 25%]
+tests/caracterizacion/test_horario.py::test_horario[08:00] PASSED        [ 28%]
+tests/caracterizacion/test_horario.py::test_horario[08:15] PASSED        [ 32%]
+tests/caracterizacion/test_horario.py::test_horario[19:15] PASSED        [ 35%]
+tests/caracterizacion/test_horario.py::test_horario[19:30] PASSED        [ 39%]
+tests/caracterizacion/test_horario.py::test_horario[19:45] PASSED        [ 42%]
+tests/caracterizacion/test_horario.py::test_horario[10:07] PASSED        [ 46%]
+tests/caracterizacion/test_horario.py::test_fin_de_semana[sabado] PASSED [ 50%]
+tests/caracterizacion/test_horario.py::test_fin_de_semana[domingo] PASSED [ 53%]
+tests/caracterizacion/test_horario.py::test_cardiologia_admite_fin_posterior_al_ultimo_inicio PASSED [ 57%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_asigna_primera_profesional_y_dura_45_minutos PASSED [ 60%]
+tests/caracterizacion/test_reservar.py::test_asignacion_en_orden_hasta_agotar_profesionales PASSED [ 64%]
+tests/caracterizacion/test_reservar.py::test_confirmacion_normaliza_telefono_y_conserva_texto PASSED [ 67%]
+tests/caracterizacion/test_reservar.py::test_datos_invalidos[cambios0-Especialidad desconocida] PASSED [ 71%]
+tests/caracterizacion/test_reservar.py::test_datos_invalidos[cambios1-Faltan datos del paciente] PASSED [ 75%]
+tests/caracterizacion/test_reservar.py::test_datos_invalidos[cambios2-Tel\xe9fono no v\xe1lido] PASSED [ 78%]
+tests/caracterizacion/test_reservar.py::test_datos_invalidos[cambios3-Tel\xe9fono no v\xe1lido] PASSED [ 82%]
+tests/caracterizacion/test_reservar.py::test_datos_invalidos[cambios4-Fecha no v\xe1lida] PASSED [ 85%]
+tests/caracterizacion/test_reservar.py::test_datos_invalidos[cambios5-No se puede reservar en el pasado] PASSED [ 89%]
+tests/caracterizacion/test_reservar.py::test_solapamiento_con_distinto_inicio PASSED [ 92%]
+tests/caracterizacion/test_seguridad.py::test_prevencion_inyeccion_vincula_el_telefono PASSED [ 96%]
+tests/caracterizacion/test_seguridad.py::test_historial_aisla_las_citas_de_dos_pacientes PASSED [100%]
+
+============================== 28 passed in 2.79s ==============================
+
+== CÓDIGO DE SALIDA: 0
