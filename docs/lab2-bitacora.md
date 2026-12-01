@@ -140,3 +140,7 @@ Una reserva de cardiología a las 19:30 termina a las 20:15. También se observ�
 ### E.5 · Corrección del historial (Issue #22)
 
 El PR #21 se fusionó en main (3d58fca) tras la aprobación de matteoconcio. E7a registra un fallo del contrato de parametrización con un teléfono ficticio en 75863c8. Esta prueba defensiva sustituye la reproducción del ataque del enunciado. Tras separar el parámetro del texto SQL en 3e1876c, E7b pasa. E6 registra 28 pruebas aprobadas en 2,79 s con PostgreSQL y Mailpit aislados, incluida la comprobación de que dos pacientes solo ven sus propias citas. El cierre del aviso privado queda pendiente de la fusión de la corrección.
+
+### Cierre de E.5 y revisión estructural F.1–F.3
+
+El PR #23 se integró en main (ebe5b5f) y cerró el Issue #22. El aviso quedó cerrado en privado el 1 de diciembre de 2026 a las 16:42 UTC. La revisión estructural y E8 documentan cuatro observaciones iniciales y ocho comentarios de la segunda lectura con sus comprobaciones. F.4 queda pendiente de la revisión del plan y la caracterización del repositorio asignado.
