@@ -13,6 +13,44 @@ La plantilla de revisión llegó a main en el [PR #2](https://github.com/Alberto
 
 GitHub rechazó el envío directo del commit vacío con GH013 y código 1 (E2). La consulta del ruleset confirmó que «main protegida» está activo (E2b).
 
+### Parte B · Reglas del servicio heredado
+
+Reglas identificadas por lectura de `ServicioCitas` en la versión `8a8392c`. Las verificaciones HTTP se registran por separado.
+
+| Operación | Condición que rechaza | HTTP | Mensaje |
+|---|---|---:|---|
+| Reservar | Especialidad fuera del catálogo | 422 | Especialidad desconocida |
+| Reservar | Nombre o teléfono vacío | 422 | Faltan datos del paciente |
+| Reservar | Tras quitar espacios y signos + iniciales, quedan menos de nueve caracteres o alguno no es un dígito | 422 | Teléfono no válido |
+| Reservar | Fecha que el servicio no puede interpretar | 422 | Fecha no válida |
+| Reservar | Inicio anterior a la hora del sistema | 422 | No se puede reservar en el pasado |
+| Reservar | Inicio en sábado o domingo | 422 | La consulta no abre en fin de semana |
+| Reservar | Minuto distinto de 00, 15, 30 o 45, o segundos distintos de cero | 422 | Las citas empiezan cada 15 minutos |
+| Reservar | Inicio anterior a las 08:00 o posterior a las 19:30 | 422 | Fuera del horario de consulta |
+| Reservar | Todos los profesionales de la especialidad tienen una cita activa con el mismo inicio | 409 | No hay profesionales libres |
+| Cancelar | Identificador inexistente | 404 | La cita no existe |
+| Cancelar | Cita ya cancelada | 409 | La cita ya estaba cancelada |
+| Cancelar | La cita ya empezó | 409 | La cita ya ha pasado |
+| Cancelar | Faltan menos de 24 horas | 409 | Solo se puede cancelar con 24 horas de antelación |
+
+La reserva elige al primer profesional disponible por orden de identificador. Cardiología dura 45 minutos, dermatología y medicina general duran 30. El servicio comprueba coincidencias de inicio, así que dos citas con inicios distintos pueden solaparse. Una cancelación válida conserva la fila con estado `cancelada`. Ambas operaciones guardan el cambio antes de enviar el aviso por SMTP.
+
+#### Mapa de componentes
+
+```mermaid
+flowchart LR
+    Cliente["Navegador o curl"] -->|HTTP| API["main.py · FastAPI"]
+    API --> Servicio["ServicioCitas"]
+    Servicio -->|SQL| BD[(PostgreSQL)]
+    Servicio -->|SMTP| Mail[Mailpit]
+    Servicio -->|Hora actual| Reloj[Reloj del sistema]
+    linkStyle 2,3,4 stroke:#c62828,stroke-width:3px
+```
+
+Las tres flechas rojas explican qué hace falta controlar para probar la reserva. El constructor abre la base de datos, la reserva consulta la hora real y una operación válida intenta entregar correo. Una prueba aislada necesita sustituir esas tres dependencias para que sus resultados sean repetibles.
+
+Las pruebas HTTP desde Windows registraron las citas 1, 2 y 3 con respuesta 201, historial 200 y un aviso en Mailpit por referencia. Las solicitudes con especialidad desconocida, teléfono no válido y hora fuera de consulta devolvieron 422. Los servicios se levantaron con Docker Desktop desde el mismo commit que main en los puertos 18000 y 18025.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)

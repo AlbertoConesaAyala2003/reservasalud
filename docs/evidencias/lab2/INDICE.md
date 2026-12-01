@@ -5,3 +5,4 @@
 | E1 | Versiones del equipo | [E1_20261201T144410Z.txt](E1_20261201T144410Z.txt) | `b535c9d` | [PR #6](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/6) |
 | E2 | Push directo a main rechazado por el ruleset | [E2_20261201T144411Z.txt](E2_20261201T144411Z.txt) | `64b64c9` | [PR #6](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/6) |
 | E2b | Ruleset activo en el repositorio | [E2b_20261201T144414Z.txt](E2b_20261201T144414Z.txt) | `b535c9d` | [PR #6](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/6) |
+| E3 | Reserva, historial, SMS en Mailpit y tres rechazos HTTP. Salida de la prueba ejecutada desde Windows contra el mismo commit. | [E3_20261201T145557Z.txt](E3_20261201T145557Z.txt) | `8a8392c` |  |
