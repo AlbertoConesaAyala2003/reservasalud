@@ -51,6 +51,20 @@ Las tres flechas rojas explican qué hace falta controlar para probar la reserva
 
 Las pruebas HTTP desde Windows registraron las citas 1, 2 y 3 con respuesta 201, historial 200 y un aviso en Mailpit por referencia. Las solicitudes con especialidad desconocida, teléfono no válido y hora fuera de consulta devolvieron 422. Los servicios se levantaron con Docker Desktop desde el mismo commit que main en los puertos 18000 y 18025.
 
+### Parte C.1 · Línea base de SonarQube Cloud
+
+El análisis automático del 1 de diciembre de 2026 a las 16:03 (Madrid) corresponde a `main`, commit `b52685c`. El proyecto usa la versión anterior como referencia para el código nuevo. La tabla recoge medidas del conjunto del proyecto. [Panel de SonarQube](https://sonarcloud.io/project/overview?id=AlbertoConesaAyala2003_reservasalud).
+
+| Medida | Valor | Interpretación |
+|---|---:|---|
+| Líneas de código | 622 | Líneas de código contabilizadas por el analizador. |
+| Mantenibilidad | A · 18 incidencias | Calificación global A con 18 problemas de mantenibilidad identificados. |
+| Deuda técnica | 36 min | Esfuerzo estimado por Sonar para resolver los problemas de mantenibilidad. |
+| Ratio de deuda técnica | 0,2 % | Coste estimado de corrección respecto al coste estimado de desarrollo. |
+| Vulnerabilidades | 9 | Hallazgos de seguridad señalados por el análisis estático, pendientes de evaluación. |
+| Security Hotspots | 0 | El analizador no clasificó puntos para revisión en esta categoría. |
+| Líneas duplicadas | 0,0 % | Porcentaje de duplicación comunicado para el código analizado. |
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
