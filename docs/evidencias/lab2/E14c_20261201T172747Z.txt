@@ -1,0 +1,7 @@
+== EVIDENCIA E14c · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=docs/evidencias-i6 · commit=9825d3c · hora=2026-12-01T17:27:47Z
+== QUÉ DEMUESTRA: G3 exige revisión del propietario en el PR #35
+== ORDEN: gh pr view 35 --json url,headRefOid,state,reviewDecision,mergeStateStatus,statusCheckRollup --jq {url,headRefOid,state,reviewDecision,mergeStateStatus,checks:[.statusCheckRollup[]|{name,conclusion}]}
+
+{"checks":[{"conclusion":"SUCCESS","name":"G1 · Build, estilo, arquitectura y pruebas"},{"conclusion":"SUCCESS","name":"G1 · SAST (Semgrep)"},{"conclusion":"SUCCESS","name":"G1 · SCA (Trivy)"},{"conclusion":"SUCCESS","name":"G2 · SonarQube Cloud (Sonar way)"}],"headRefOid":"ed679a622f77fd6b5e00af8b7791f6c9bdd4a2e3","mergeStateStatus":"BLOCKED","reviewDecision":"REVIEW_REQUIRED","state":"OPEN","url":"https://github.com/AlbertoConesaAyala2003/reservasalud/pull/35"}
+
+== CÓDIGO DE SALIDA: 0

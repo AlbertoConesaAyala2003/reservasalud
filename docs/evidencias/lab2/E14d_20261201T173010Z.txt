@@ -1,0 +1,11 @@
+== EVIDENCIA E14d · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=docs/evidencias-i6 · commit=9825d3c · hora=2026-12-01T17:30:10Z
+== QUÉ DEMUESTRA: G2 bloquea el PR #36 por cobertura de código nuevo
+== ORDEN: bash -ec project=$(sed -n "s/^sonar.projectKey=//p" sonar-project.properties); curl -fsSG https://sonarcloud.io/api/qualitygates/project_status --data-urlencode "projectKey=$project" --data-urlencode pullRequest=36; echo; gh pr checks 36
+
+{"projectStatus":{"status":"ERROR","conditions":[{"status":"OK","metricKey":"new_reliability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"new_security_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"OK","metricKey":"new_maintainability_rating","comparator":"GT","periodIndex":1,"errorThreshold":"1","actualValue":"1"},{"status":"ERROR","metricKey":"new_coverage","comparator":"LT","periodIndex":1,"errorThreshold":"80","actualValue":"0.0"},{"status":"OK","metricKey":"new_duplicated_lines_density","comparator":"GT","periodIndex":1,"errorThreshold":"3","actualValue":"0.0"},{"status":"OK","metricKey":"new_security_hotspots_reviewed","comparator":"LT","periodIndex":1,"errorThreshold":"100","actualValue":"100.0"}],"periods":[],"ignoredConditions":false}}
+G2 · SonarQube Cloud (Sonar way)	fail	49s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46703052719/job/142842082531	
+G1 · Build, estilo, arquitectura y pruebas	pass	41s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46703052719/job/142841573675	
+G1 · SAST (Semgrep)	pass	24s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46703052719/job/142841573001	
+G1 · SCA (Trivy)	pass	13s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46703052719/job/142841573801	
+
+== CÓDIGO DE SALIDA: 1
