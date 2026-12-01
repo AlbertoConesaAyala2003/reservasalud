@@ -103,6 +103,14 @@ De los 15 mensajes de la etiqueta `lab2-inicio`, 4 (26,7 %) siguen Conventional 
 
 Para reproducir el recuento: `git shortlog -sn 6fd868d -- src/citas_api/servicio_citas.py` muestra los autores; `git log lab2-inicio --format=%s` lista los 15 títulos originales.
 
+### Parte C.4 · Ratio de deuda técnica
+
+¿Qué parte del coste de desarrollo representa la deuda estimada? En E4, SonarQube contó 622 líneas y estimó 36 minutos de corrección. Con el supuesto de 30 minutos por línea, el coste de desarrollo es 622 × 30 = 18 660 minutos. El cociente es 36 / 18 660 ≈ 0,001929. Al expresarlo como porcentaje resulta 0,1929 %, que redondeado a una decimal da 0,2 %, igual que en E4. Con deuda cero el resultado sería 0 %; con 18 660 minutos de deuda sería 100 %.
+
+Corresponde la calificación A (hasta el 5 %). Es una estimación del esfuerzo asociado a los problemas de mantenibilidad detectados. Para decidir dónde añadir pruebas también importa que reservar tenga 13 caminos independientes y que una persona haya hecho 8 de los 10 cambios del servicio. Por eso priorizamos las pruebas de caracterización del servicio aun con una calificación A.
+
+E5 conserva los recuentos de Git y los resultados de Ruff. El código de salida 1 corresponde a los cuatro métodos que superan el umbral de medición C901 fijado en 1.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
