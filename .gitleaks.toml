@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Identificador público del proyecto SonarCloud de ReservaSalud"
+condition = "AND"
+paths = ['''^sonar-project\.properties$''']
+regexTarget = "secret"
+regexes = ['''^AlbertoConesaAyala2003_reservasalud$''']
