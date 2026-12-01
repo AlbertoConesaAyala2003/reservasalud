@@ -86,6 +86,23 @@ En `cancelar` hay cuatro decisiones: ¿existe la cita?, ¿sigue activa?, ¿ya em
 
 Propongo V(G) ≤ 10 por función para código nuevo. Este límite señalaría `reservar` (13), que concentra validación, elección de profesional y persistencia, y permitiría `cancelar` (5). El umbral 1 se usó solo para medir todos los métodos con decisiones. Ambos comandos devolvieron código 1 por los hallazgos indicados.
 
+### Parte C.3 · Frecuencia de cambio y concentración del mantenimiento
+
+Base de cálculo: `main` en `6fd868d`. Se cuentan los commits que tocaron cada ruta, incluida su creación. Ruff 0.17.6 con umbral C901 de 0 permite sumar también las funciones de complejidad 1.
+
+| Archivo | Commits | Suma de V(G) | Commits × suma |
+|---|---:|---:|---:|
+| `src/citas_api/servicio_citas.py` | 10 | 24 (1 + 3 + 13 + 5 + 2) | 240 |
+| `src/citas_api/main.py` | 3 | 5 (cinco funciones de 1) | 15 |
+
+El servicio alcanza una puntuación **16 veces mayor** que la entrada HTTP (240 frente a 15). Su historial reúne cambios en horarios, teléfonos, cancelación y avisos. Conviene empezar por caracterizar el comportamiento de ese archivo antes de modificarlo.
+
+Marta Ruiz hizo 8 de sus 10 cambios (80 %) y Óscar Lema los otros 2. Si Marta dejara el equipo, habría riesgo de perder contexto sobre decisiones de negocio. La autoría permite medir concentración, pero por sí sola no determina cuántas personas podrían mantener el módulo.
+
+De los 15 mensajes de la etiqueta `lab2-inicio`, 4 (26,7 %) siguen Conventional Commits: «fix: cardiología dura 45 minutos», «docs: README», «feat(dominio): módulo agenda para la refactorización» y «chore: punto de partida del Lab 2». El criterio es un tipo seguido de un ámbito opcional, dos puntos, espacio y descripción.
+
+Para reproducir el recuento: `git shortlog -sn 6fd868d -- src/citas_api/servicio_citas.py` muestra los autores; `git log lab2-inicio --format=%s` lista los 15 títulos originales.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
