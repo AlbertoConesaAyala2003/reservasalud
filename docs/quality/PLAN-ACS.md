@@ -80,19 +80,19 @@ Triaje privado desde el descubrimiento. Plazos máximos de corrección: crítica
 
 | Indicador | Línea base 0.9 | v1.0.0 |
 |---|---:|---|
-| Líneas analizadas | 622 | 387 |
+| Líneas analizadas | 622 | 384 |
 | Mantenibilidad / incidencias | A / 18 | A / 0 |
 | Deuda / ratio | 36 min / 0,2 % | 0 min / 0,0 % |
-| Vulnerabilidades / security hotspots de Sonar | 9 / 0 | 1 / 0 |
+| Vulnerabilidades / security hotspots de Sonar | 9 / 0 | 0 / 0 |
 | Duplicación | 0,0 % | 0,0 % |
 | V(G) de reservar / cancelar | 13 / 5 | 3 / 2 en los casos de uso |
 | V(G) máxima en src | 13 | 8 en validar_solicitud |
 | Pruebas ejecutadas | Sin medición en E4 | 37 (28 de caracterización y 9 unitarias) |
 | Cobertura global en Sonar | Sin medición en E4 | 99,3 % |
-| Hotspot del servicio / entrada HTTP | 240 / 15 | Servicio retirado. Casos de uso: 1 × 9 = 9. Rutas y composición: 1 × 14 = 14. |
+| Hotspot del servicio / entrada HTTP | 240 / 15 | Servicio retirado. Casos de uso: 1 × 9 = 9. Rutas y composición: 2 × 14 = 28. |
 | Cambios del autor principal en el servicio | 8 de 10 | Casos de uso: 1 de 1 en la nueva ruta. |
 
-Medición de cierre sobre el código de main en `9561c30`, analizado el 1 de diciembre de 2026 a las 17:36 UTC. Ruff C901 sobre src con umbral 0 incluye las funciones de complejidad 1. Para los hotspots se multiplican los commits que tocaron la ruta por la suma de complejidades de sus funciones. El cambio de rutas reinicia el recuento por archivo. El análisis actual limita producción a src y separa tests. La línea base E4 se tomó con análisis automático. [E4 y E5](../evidencias/lab2/INDICE.md) · [Medidas de main en Sonar](https://sonarcloud.io/component_measures?id=AlbertoConesaAyala2003_reservasalud).
+Medición de cierre sobre el código de main en `f26158b`, analizado el 1 de diciembre de 2026 a las 17:47 UTC. Sonar way: aprobado. [Ejecución de main](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46706977864). Ruff C901 sobre src con umbral 0 incluye las funciones de complejidad 1. Para los hotspots se multiplican los commits que tocaron la ruta por la suma de complejidades de sus funciones. El cambio de rutas reinicia el recuento por archivo. El análisis actual limita producción a src y separa tests. La línea base E4 se tomó con análisis automático. [E4 y E5](../evidencias/lab2/INDICE.md) · [Medidas de main en Sonar](https://sonarcloud.io/component_measures?id=AlbertoConesaAyala2003_reservasalud).
 
 ## 13. Riesgos  ·  Lab 2
 
