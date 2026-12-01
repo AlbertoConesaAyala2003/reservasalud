@@ -1,0 +1,26 @@
+== EVIDENCIA E10b · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=test/unitarias-con-dobles · commit=1a79cda · hora=2026-12-01T16:52:58Z
+== QUÉ DEMUESTRA: Unitarias sin contenedores en ejecución
+== ORDEN: bash -ec docker.exe ps --format "{{.Names}}"; test -z "$(docker.exe ps -q)"; pytest -m "not caracterizacion" -v
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/alberto/reservasalud-E014/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/alberto/reservasalud-E014/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0, platformdirs-4.14.9
+collecting ... collected 37 items / 28 deselected / 9 selected
+
+tests/unit/test_api.py::test_api_traduce_errores_de_dominio PASSED       [ 11%]
+tests/unit/test_casos_de_uso.py::test_reserva_asigna_primer_profesional_libre_y_notifica PASSED [ 22%]
+tests/unit/test_casos_de_uso.py::test_segunda_reserva_a_la_misma_hora_va_al_siguiente PASSED [ 33%]
+tests/unit/test_casos_de_uso.py::test_sin_hueco_no_envia_aviso PASSED    [ 44%]
+tests/unit/test_casos_de_uso.py::test_cancelar_inexistente PASSED        [ 55%]
+tests/unit/test_casos_de_uso.py::test_cancelar_pasada PASSED             [ 66%]
+tests/unit/test_casos_de_uso.py::test_cancelacion_admitida_en_el_limite[1441] PASSED [ 77%]
+tests/unit/test_casos_de_uso.py::test_cancelacion_admitida_en_el_limite[1440] PASSED [ 88%]
+tests/unit/test_casos_de_uso.py::test_cancelacion_rechazada_un_minuto_dentro_del_limite PASSED [100%]
+
+======================= 9 passed, 28 deselected in 0.58s =======================
+
+== CÓDIGO DE SALIDA: 0

@@ -1,0 +1,18 @@
+== EVIDENCIA E10a · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=test/unitarias-con-dobles · commit=1a79cda · hora=2026-12-01T16:52:12Z
+== QUÉ DEMUESTRA: Cinco ejecuciones de caracterización y unitarias
+== ORDEN: bash scripts/medir_suites.sh
+
+28 passed, 9 deselected in 3.32s
+28 passed, 9 deselected in 2.73s
+28 passed, 9 deselected in 2.90s
+28 passed, 9 deselected in 2.74s
+28 passed, 9 deselected in 2.69s
+9 passed, 28 deselected in 0.44s
+9 passed, 28 deselected in 0.39s
+9 passed, 28 deselected in 0.37s
+9 passed, 28 deselected in 0.40s
+9 passed, 28 deselected in 0.35s
+car 28 pruebas · media 2.501 s · 89.3 ms/prueba
+uni 9 pruebas · media 0.015 s · 1.6 ms/prueba
+
+== CÓDIGO DE SALIDA: 0
