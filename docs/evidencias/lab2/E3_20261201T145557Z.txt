@@ -1,0 +1,18 @@
+== EVIDENCIA E3 · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=docs/bitacora-sesion-1 · commit=8a8392c · hora=2026-12-01T14:55:57Z
+== QUÉ DEMUESTRA: Reserva, historial, SMS en Mailpit y tres rechazos HTTP. Salida de la prueba ejecutada desde Windows contra el mismo commit.
+== ORDEN: cat ../reservas-b-resultado.txt
+
+POST /citas -> 201 {"id": 1, "profesional": "Dra. Lucía Ferrer", "especialidad": "cardiologia", "inicio": "2026-12-07T10:00:00", "fin": "2026-12-07T10:45:00"}
+GET historial -> 200 {"id": 1, "profesional": "Dra. Lucía Ferrer", "especialidad": "cardiologia", "inicio": "2026-12-07T10:00:00", "fin": "2026-12-07T10:45:00", "estado": "activa"}
+Mailpit: 34600111222@sms.reservasalud.test Cita confirmada ReservaSalud: cita de cardiologia el 07/12/2026 a las 10:00 con Dra. Lucía Ferrer. Ref. 1
+POST /citas -> 201 {"id": 2, "profesional": "Dr. Pablo Santos", "especialidad": "dermatologia", "inicio": "2026-12-07T10:00:00", "fin": "2026-12-07T10:30:00"}
+GET historial -> 200 {"id": 2, "profesional": "Dr. Pablo Santos", "especialidad": "dermatologia", "inicio": "2026-12-07T10:00:00", "fin": "2026-12-07T10:30:00", "estado": "activa"}
+Mailpit: 600111333@sms.reservasalud.test Cita confirmada ReservaSalud: cita de dermatologia el 07/12/2026 a las 10:00 con Dr. Pablo Santos. Ref. 2
+POST /citas -> 201 {"id": 3, "profesional": "Dra. Lucía Ferrer", "especialidad": "cardiologia", "inicio": "2026-12-08T11:00:00", "fin": "2026-12-08T11:45:00"}
+GET historial -> 200 {"id": 3, "profesional": "Dra. Lucía Ferrer", "especialidad": "cardiologia", "inicio": "2026-12-08T11:00:00", "fin": "2026-12-08T11:45:00", "estado": "activa"}
+Mailpit: 600111444@sms.reservasalud.test Cita confirmada ReservaSalud: cita de cardiologia el 08/12/2026 a las 11:00 con Dra. Lucía Ferrer. Ref. 3
+POST /citas -> 422 Especialidad desconocida
+POST /citas -> 422 Teléfono no válido
+POST /citas -> 422 Fuera del horario de consulta
+
+== CÓDIGO DE SALIDA: 0
