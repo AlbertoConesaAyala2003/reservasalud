@@ -166,3 +166,5 @@ La prueba E11a añadió temporalmente dos imports a dominio.modelos. Los casos d
 El PR #31 se integró en main (ded026f). En el PR #33, G0 pasó con todos los archivos. Gitleaks identificó inicialmente la clave pública del proyecto Sonar como posible secreto. La excepción exige simultáneamente el identificador público exacto y el archivo sonar-project.properties. La comprobación E12a bloqueó un secreto sintético y E12b bloqueó una dependencia prohibida del dominio.
 
 Se desactivó Automatic Analysis en ReservaSalud y se configuró el secreto de Actions para el análisis con cobertura. En el segundo intento de CI pasaron pruebas, Semgrep y Sonar way. Trivy rechazó python-multipart 0.0.17 con cuatro hallazgos. E13a enlaza la ejecución y la ADR-0003 documenta por qué se retiró la dependencia. Tras desinstalarla, las 37 pruebas locales pasaron.
+
+E13b registra los cuatro jobs en verde en 48046c7. GitHub confirmó permiso de escritura del revisor y cero errores de sintaxis en CODEOWNERS. La activación de la regla definitiva de main queda pendiente de la aprobación y fusión del PR #33.

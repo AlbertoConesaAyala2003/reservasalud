@@ -21,3 +21,4 @@
 | E12a | Gitleaks bloquea en staging una credencial sintética | [E12a_20261201T171547Z.txt](E12a_20261201T171547Z.txt) | `70df3aa` | [PR #33](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/33) |
 | E12b | El hook de arquitectura rechaza SQLAlchemy en dominio | [E12b_20261201T171548Z.txt](E12b_20261201T171548Z.txt) | `70df3aa` | [PR #33](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/33) |
 | E13a | G1 bloquea las cuatro CVE de python-multipart; G2 pasa con cobertura | [E13a_20261201T171711Z.txt](E13a_20261201T171711Z.txt) | `70df3aa` | [CI · intento 2](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46700438666/attempts/2) |
+| E13b | Los cuatro jobs de G1 y G2 pasan tras retirar la dependencia | [E13b_20261201T172016Z.txt](E13b_20261201T172016Z.txt) | `48046c7` | [CI](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46701482791) |
