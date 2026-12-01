@@ -18,3 +18,6 @@
 | E10b | Unitarias sin contenedores en ejecución | [E10b_20261201T165258Z.txt](E10b_20261201T165258Z.txt) | `1a79cda` |  |
 | E11a | Dependencias temporales en el dominio rompen dos contratos | [E11a_20261201T170137Z.txt](E11a_20261201T170137Z.txt) | `27621ab` | [PR #31](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/31) |
 | E11b | Tres contratos cumplidos tras retirar los imports temporales | [E11b_20261201T170137Z.txt](E11b_20261201T170137Z.txt) | `27621ab` | [PR #31](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/31) |
+| E12a | Gitleaks bloquea en staging una credencial sintética | [E12a_20261201T171547Z.txt](E12a_20261201T171547Z.txt) | `70df3aa` | [PR #33](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/33) |
+| E12b | El hook de arquitectura rechaza SQLAlchemy en dominio | [E12b_20261201T171548Z.txt](E12b_20261201T171548Z.txt) | `70df3aa` | [PR #33](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/33) |
+| E13a | G1 bloquea las cuatro CVE de python-multipart; G2 pasa con cobertura | [E13a_20261201T171711Z.txt](E13a_20261201T171711Z.txt) | `70df3aa` | [CI · intento 2](https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46700438666/attempts/2) |

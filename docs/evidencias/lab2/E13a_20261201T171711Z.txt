@@ -1,0 +1,15 @@
+== EVIDENCIA E13a · alumno=E014 · repo=AlbertoConesaAyala2003/reservasalud · rama=ci/gates-g0-g2 · commit=70df3aa · hora=2026-12-01T17:17:11Z
+== QUÉ DEMUESTRA: G1 bloquea las cuatro CVE de python-multipart; G2 pasa con cobertura
+== ORDEN: bash -c gh run view 46700438666 --job 142834202993 --log | grep -Eo "CVE-[0-9]{4}-[0-9]+|Total: [0-9]+" | sort -u; gh pr checks 33
+
+CVE-2024-53981
+CVE-2026-24486
+CVE-2026-42561
+CVE-2026-53539
+Total: 4
+G1 · SCA (Trivy)	fail	16s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46700438666/job/142834202993	
+G1 · Build, estilo, arquitectura y pruebas	pass	42s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46700438666/job/142834208074	
+G1 · SAST (Semgrep)	pass	26s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46700438666/job/142834206801	
+G2 · SonarQube Cloud (Sonar way)	pass	1m1s	https://github.com/AlbertoConesaAyala2003/reservasalud/actions/runs/46700438666/job/142834203517	
+
+== CÓDIGO DE SALIDA: 1
