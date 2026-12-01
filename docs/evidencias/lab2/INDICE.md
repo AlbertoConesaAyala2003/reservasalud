@@ -16,5 +16,5 @@
 | E9 | Caracterización sin el servicio heredado y commits de migración | [E9_20261201T165114Z.txt](E9_20261201T165114Z.txt) | `f424719` |  |
 | E10a | Cinco ejecuciones de caracterización y unitarias | [E10a_20261201T165212Z.txt](E10a_20261201T165212Z.txt) | `1a79cda` |  |
 | E10b | Unitarias sin contenedores en ejecución | [E10b_20261201T165258Z.txt](E10b_20261201T165258Z.txt) | `1a79cda` |  |
-| E11a | Dependencias temporales en el dominio rompen dos contratos | [E11a_20261201T170137Z.txt](E11a_20261201T170137Z.txt) | `27621ab` |  |
-| E11b | Tres contratos cumplidos tras retirar los imports temporales | [E11b_20261201T170137Z.txt](E11b_20261201T170137Z.txt) | `27621ab` |  |
+| E11a | Dependencias temporales en el dominio rompen dos contratos | [E11a_20261201T170137Z.txt](E11a_20261201T170137Z.txt) | `27621ab` | [PR #31](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/31) |
+| E11b | Tres contratos cumplidos tras retirar los imports temporales | [E11b_20261201T170137Z.txt](E11b_20261201T170137Z.txt) | `27621ab` | [PR #31](https://github.com/AlbertoConesaAyala2003/reservasalud/pull/31) |
