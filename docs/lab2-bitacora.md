@@ -168,3 +168,14 @@ El PR #31 se integró en main (ded026f). En el PR #33, G0 pasó con todos los ar
 Se desactivó Automatic Analysis en ReservaSalud y se configuró el secreto de Actions para el análisis con cobertura. En el segundo intento de CI pasaron pruebas, Semgrep y Sonar way. Trivy rechazó python-multipart 0.0.17 con cuatro hallazgos. E13a enlaza la ejecución y la ADR-0003 documenta por qué se retiró la dependencia. Tras desinstalarla, las 37 pruebas locales pasaron.
 
 E13b registra los cuatro jobs en verde en 48046c7. GitHub confirmó permiso de escritura del revisor y cero errores de sintaxis en CODEOWNERS. La activación de la regla definitiva de main queda pendiente de la aprobación y fusión del PR #33.
+
+### I.5–I.6 · Protección efectiva y pruebas de bloqueo
+
+El PR #33 se integró en main (9825d3c) tras verificar la aprobación de matteoconcio sobre d363f1e y los cuatro jobs en verde. La regla activa exige una aprobación de CODEOWNERS, descarta aprobaciones anteriores si se suben cambios, exige aprobación del último push y conversaciones resueltas. También exige rama actualizada y los cuatro checks emitidos por GitHub Actions. La lista de excepciones está vacía.
+
+- G0: E12a y E12b documentan el bloqueo local de una credencial sintética y de un import prohibido.
+- G1: en el PR #34 el primer ensayo activó una regla del registro p/python. En el segundo, la regla propia sql-construida-con-cadenas produjo un hallazgo bloqueante al recibir una de dos consultas fijas elegidas en tiempo de ejecución (E14a). La sonda no utiliza datos de pacientes ni ejecuta SQL.
+- G2: Sonar rechazó el PR #36 con cobertura de código nuevo del 0 % frente al 80 % exigido. Los otros tres jobs pasaron (E14d).
+- G3: los cuatro jobs del PR #35 pasaron. GitHub rechazó el intento ordinario de fusión con código 1. El estado era BLOCKED y la decisión REVIEW_REQUIRED (E14b y E14c).
+
+Los PR de prueba #34, #35 y #36 se cerraron sin fusionar y sus ramas se retiraron. El cambio permanente de esta rama contiene la bitácora, el índice y las salidas de las pruebas.
