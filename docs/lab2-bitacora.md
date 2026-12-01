@@ -65,6 +65,27 @@ El análisis automático del 1 de diciembre de 2026 a las 16:03 (Madrid) corresp
 | Security Hotspots | 0 | El analizador no clasificó puntos para revisión en esta categoría. |
 | Líneas duplicadas | 0,0 % | Porcentaje de duplicación comunicado para el código analizado. |
 
+### Parte C.2 · Complejidad del servicio
+
+Medición de `src/` con Ruff 0.17.6 sobre `b1a54ed`. El comando `ruff check src` encontró un aviso B904 en `servicio_citas.py:79`: al transformar el error de fecha en HTTP 422, el código no indica expresamente la relación con el `ValueError` original.
+
+Para reproducir la medición de McCabe:
+
+```bash
+.venv/bin/ruff check src --select C901 --config 'lint.mccabe.max-complexity=1' --output-format concise
+```
+
+| Método | V(G) |
+|---|---:|
+| crear_tablas | 3 |
+| reservar | 13 |
+| cancelar | 5 |
+| historial | 2 |
+
+En `cancelar` hay cuatro decisiones: ¿existe la cita?, ¿sigue activa?, ¿ya empezó?, ¿faltan menos de 24 horas? Cada rechazo termina el método. Si supera los cuatro controles, se cancela la cita. Por tanto, V(G) = 4 + 1 = 5, en consonancia con Ruff. Cinco casos cubren esos caminos independientes. Los dos primeros terminan antes de consultar el reloj. Los otros tres pueden ejercitarse con fechas alejadas de los límites, pero para comprobar exactamente la frontera de 24 horas de forma repetible conviene inyectar un reloj fijo.
+
+Propongo V(G) ≤ 10 por función para código nuevo. Este límite señalaría `reservar` (13), que concentra validación, elección de profesional y persistencia, y permitiría `cancelar` (5). El umbral 1 se usó solo para medir todos los métodos con decisiones. Ambos comandos devolvieron código 1 por los hallazgos indicados.
+
 ## Sesión 2 (Partes D a F)
 
 ## Sesión 3 (Partes G y H)
