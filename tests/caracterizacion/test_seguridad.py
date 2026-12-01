@@ -1,16 +1,15 @@
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
-from citas_api.servicio_citas import ServicioCitas
+from citas_api.adaptadores.repositorio_sql import RepositorioCitasSQL
 from tests.caracterizacion.conftest import solicitud
 
 
 def test_prevencion_inyeccion_vincula_el_telefono():
     motor = MagicMock()
-    with patch("citas_api.servicio_citas.create_engine", return_value=motor):
-        servicio = ServicioCitas()
+    repo = RepositorioCitasSQL(motor)
     conexion = motor.connect.return_value.__enter__.return_value
     conexion.execute.return_value.all.return_value = []
-    servicio.historial("+34 600111222")
+    repo.historial("+34600111222")
     llamada = conexion.execute.call_args
     assert len(llamada.args) == 2, "El teléfono debe viajar como parámetro independiente"
     consulta, parametros = llamada.args
